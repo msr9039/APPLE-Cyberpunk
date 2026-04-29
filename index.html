@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邁克兄弟科技 | CYBERPUNK 2026</title>
+    <style>
+        :root {
+            --bg-black: #050505;
+            --cyber-cyan: #00f3ff;
+            --cyber-pink: #ff00ff;
+            --text-white: #ffffff;
+            --nav-bg: rgba(5, 5, 5, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Orbitron", "SF Pro TC", sans-serif; }
+        
+        body { background-color: var(--bg-black); color: var(--text-white); overflow-x: hidden; }
+
+        /* 【頁首：數位遮罩感】 */
+        header { 
+            background: var(--nav-bg);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            border-bottom: 2px solid var(--cyber-cyan);
+            box-shadow: 0 0 15px var(--cyber-cyan);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            padding: 0 20px;
+        }
+
+        .logo img { 
+            height: 100px; /* 原始尺寸 100px */
+            width: auto; 
+            filter: drop-shadow(0 0 8px var(--cyber-cyan));
+        }
+
+        nav ul { list-style: none; display: flex; gap: 40px; }
+        nav ul li a { 
+            font-size: 15px; 
+            color: var(--text-white); 
+            text-decoration: none; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--cyber-pink); text-shadow: 0 0 10px var(--cyber-pink); }
+
+        /* 【Hero 區塊：數位網格與霓虹展示】 */
+        .hero { 
+            padding: 120px 20px 60px 20px;
+            text-align: center;
+            /* 模擬賽博網格地面感 */
+            background: 
+                linear-gradient(to bottom, rgba(5,5,5,0) 0%, #050505 100%),
+                linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+            background-size: 100% 100%, 50px 50px, 50px 50px;
+            position: relative;
+        }
+
+        .hero-title { 
+            font-size: 80px; 
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--text-white);
+            /* 霓虹雙色發光感 */
+            text-shadow: 
+                3px 3px var(--cyber-pink),
+                -3px -3px var(--cyber-cyan),
+                0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 26px;
+            margin-bottom: 50px;
+            color: var(--cyber-cyan);
+            letter-spacing: 4px;
+            max-width: 100%; /* 不自動斷行 */
+        }
+
+        /* 【按鈕：白底圓角 + 賽博發光】 */
+        .shop-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 120px; /* 照片上方留白 */
+        }
+
+        .hero-btn {
+            font-size: 20px;
+            padding: 18px 45px;
+            text-decoration: none;
+            border-radius: 980px; /* 圓角設定 */
+            transition: all 0.2s;
+            font-weight: 700;
+            position: relative;
+            text-transform: uppercase;
+        }
+        
+        .btn-white { 
+            background-color: #ffffff; /* 白底設定 */
+            color: #000;
+            box-shadow: 0 0 20px var(--cyber-cyan);
+        }
+        .btn-white:hover { 
+            background-color: var(--cyber-pink);
+            color: #fff;
+            transform: skewX(-10deg); /* 賽博風格的傾斜變形 */
+            box-shadow: 0 0 40px var(--cyber-pink);
+        }
+
+        /* 英雄照片展示 */
+        .hero-image {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 20px var(--cyber-cyan));
+            mix-blend-mode: screen; 
+        }
+
+        /* 【產品網格：一塊一塊的高亮區塊】 */
+        .container { max-width: 1200px; margin: 40px auto 120px auto; padding: 0 20px; }
+        
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 40px; 
+        }
+        
+        .product-card { 
+            background: #0a0a0a; 
+            padding: 60px 40px 0 40px; 
+            text-align: center; 
+            border-radius: 40px; /* 圓潤塊狀 */
+            border: 1px solid var(--cyber-cyan);
+            position: relative;
+            transition: all 0.4s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        /* 產品卡片的強烈發光邊框 */
+        .product-card:hover { 
+            border-color: var(--cyber-pink);
+            box-shadow: 
+                0 0 25px var(--cyber-pink),
+                inset 0 0 15px var(--cyber-pink);
+            transform: scale(1.02);
+        }
+        
+        .product-card h3 { 
+            font-size: 36px; 
+            margin-bottom: 10px; 
+            color: var(--cyber-cyan); 
+            text-shadow: 0 0 5px var(--cyber-cyan);
+        }
+        .product-card p { color: #888; font-size: 18px; margin-bottom: 40px; }
+        
+        .product-card img { 
+            height: 350px; 
+            width: auto; 
+            object-fit: contain;
+            margin-top: 60px; /* 產品照上方留白 */
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.2));
+            transition: 0.5s;
+        }
+
+        /* 【頁尾：數位終端感】 */
+        footer { 
+            background: #000; 
+            color: #444; 
+            padding: 100px 20px; 
+            font-size: 14px;
+            border-top: 2px solid var(--cyber-pink);
+            text-align: center;
+            letter-spacing: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 40px; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="邁克兄弟LOGO_名字.jpg" alt="MIKE BROS TECH">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">SYSTEM</a></li>
+                    <li><a href="#">PRODUCTS</a></li>
+                    <li><a href="#">STORE</a></li>
+                    <li><a href="#">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1 class="hero-title">INTELLIGENT FUTURE</h1>
+        <p class="hero-desc">即日起官網開啟店到店服務</p>
+        
+        <div class="shop-container">
+            <a href="#" class="hero-btn btn-white">7-11賣貨便</a>
+            <a href="#" class="hero-btn btn-white">蝦皮賣場</a>
+			<a href="#" class="hero-btn btn-white">全家好賣+</a>
+        </div>
+
+        
+   
+
+    <div class="container">
+        <div class="product-grid">
+            <div class="product-card">
+                <div>
+                    <h3>TEMI V3</h3>
+                    <p>新世代個人機器人</p>
+                </div>
+                <img src="TEMI V3.png" alt="Temi V3">
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <h3>室內戶外兩用 無人搬運車</h3>
+                    <p>極致精準：重塑物理世界的生產邏輯</p>
+                </div>
+                <img src="DOBOT機械手臂.jpg" alt="Dobot Arm">
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <h3>AGV SYSTEM</h3>
+                    <p>自動物流：無人化城市的流動動脈</p>
+                </div>
+                <img src="無人搬運車-履帶型.png" alt="AGV System">
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <h3>DEV PLATFORM</h3>
+                    <p>無限擴充：創造專屬的數位自動化方案</p>
+                </div>
+                <img src="temi platform.jpg" alt="Dev Platform">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>MIKE BROTHERS TECHNOLOGY // TAIPEI NEIHU DIST.</p>
+            <p style="margin-top: 20px; color: var(--cyber-pink);">STATUS: ONLINE // ALL RIGHTS RESERVED © 2026</p>
+        </div>
+    </footer>
+
+</body>
+</html>
